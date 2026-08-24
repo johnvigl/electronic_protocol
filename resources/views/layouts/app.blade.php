@@ -8,7 +8,7 @@
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Ηλ. Πρωτόκολλο') }}</title>
+        <title>{{ config('app.name', 'Ηλεκτρονικό Πρωτόκολλο') }}</title>
 
         <!-- Styles -->
     <!--    <link href="{{ asset('css/app.css') }}" rel="stylesheet"> -->
@@ -100,7 +100,7 @@
 
                         <!-- Branding Image -->
                         <a class="navbar-brand" href="{{ Auth::user() ? url(config('landing-page.page.' . Auth::user()->role_id)) : ''  }}">
-                            {{ config('app.name', 'Ηλ. Πρωτόκολλο') }}&nbsp;&nbsp;&nbsp;{{isset($ipiresiasName)?$ipiresiasName:''}}
+                            {{ config('app.name', 'Ηλεκτρονικό Πρωτόκολλο') }}&nbsp;{{isset($ipiresiasName)?$ipiresiasName:''}}
                         </a>
                     </div>
 

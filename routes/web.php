@@ -13,11 +13,29 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+/*
 Route::get('/', function () {
-	$allowregister = True;
-	$file = storage_path('conf/.denyregister');
-	if (file_exists($file)) $allowregister = False;
-	return view('welcome', compact('allowregister'));
+        $allowregister = True;
+        $file = storage_path('conf/.denyregister');
+        if (file_exists($file)) $allowregister = False;
+        return view('welcome', compact('allowregister'));
+});
+*/
+
+Route::get('/', function () {
+    // 1. Αν είναι ήδη συνδεδεμένος, τον στέλνουμε κατευθείαν στη λίστα
+    if (Auth::check()) {
+        return redirect('/home');
+    }
+
+    // 2. Αν δεν υπάρχει κανένας χρήστης στη βάση, τον στέλνουμε να δημιουργήσει τον πρώτο (Admin)
+    // Προϋποθέτει ότι το μοντέλο User είναι στο App\User (ή App\Models\User για Laravel 8+)
+    if (\App\User::count() === 0) {
+        return redirect('/register');
+    }
+
+    // 3. Αν δεν είναι συνδεδεμένος, τον στέλνουμε στο login
+    return redirect('/login');
 });
 
 //Auth::routes();

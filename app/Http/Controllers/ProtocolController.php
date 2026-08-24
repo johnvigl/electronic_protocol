@@ -956,7 +956,7 @@ class ProtocolController extends Controller
             $html = view('receiptProtocol', compact('protocol', 'protocoldate'))->render();
             // στέλνω το email
             Mail::send([], [], function ($message) use ($sendReplyTo, $html) {
-                $message->from(config('mail.from.address'));
+                $message->from(config('mail.from.address'), config('mail.from.name'));
                 $message->to($sendReplyTo);
                 $message->subject("Καταχώριση στο Ηλεκτρονικό Πρωτόκολλο.");
                 $message->setBody($html, 'text/html');
@@ -1398,35 +1398,42 @@ class ProtocolController extends Controller
                     if (count($protocol_id)) return redirect("home/" . $protocol_id[0]->id);
                     return redirect("home");
                 }
-            } elseif ($step == 'bb') {
+	    } elseif ($step == 'bb') {
+                $stepLimit = Config::getConfigValueOf('protocolArrowStep');
+
                 if ($limitProtocolAccessList) {
-                    $protocol_id = Protocol::where(function ($query) {
-                        $query->where(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'd' . Auth::user()->id . ",%")->orWhere(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'e' . Auth::user()->id . ",%")->orWhere('user_id', Auth::user()->id);
+                    $protocols = Protocol::where(function ($query) {
+                        $query->where(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'd' . Auth::user()->id . ",%")->orWhere(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'e' . Auth::user()->id . ",%");
                     })->where(function ($query) use ($protocolnum, $etos) {
                         $query->where([['protocolnum', '<', $protocolnum], ['etos', $etos]])->orwhere('etos', "<", $etos);
-                    })->orderby('etos', 'DESC')->orderby('protocolnum', 'DESC')->skip(Config::getConfigValueOf('protocolArrowStep') - 1)->take(1)->get('id');
-                    if (count($protocol_id)) return redirect("home/" . $protocol_id[0]->id);
+                    })->orderby('etos', 'DESC')->orderby('protocolnum', 'DESC')->take($stepLimit)->get('id');
+                    if (count($protocols)) return redirect("home/" . $protocols->last()->id);
                     return redirect("home");
                 } else {
-                    $protocol_id = Protocol::where([['protocolnum', '<', $protocolnum], ['etos', $etos]])->orwhere('etos', "<", $etos)->orderby('etos', 'DESC')->orderby('protocolnum', 'DESC')->skip(Config::getConfigValueOf('protocolArrowStep') - 1)->take(1)->get('id');
-                    if (count($protocol_id)) return redirect("home/" . $protocol_id[0]->id);
+                    $protocols = Protocol::where([['protocolnum', '<', $protocolnum], ['etos', $etos]])->orwhere('etos', "<", $etos)->orderby('etos', 'DESC')->orderby('protocolnum', 'DESC')->take($stepLimit)->get('id');
+                    if (count($protocols)) return redirect("home/" . $protocols->last()->id);
                     return redirect("home");
                 }
             } elseif ($step == 'ff') {
+                $stepLimit = Config::getConfigValueOf('protocolArrowStep');
+
                 if ($limitProtocolAccessList) {
-                    $protocol_id = Protocol::where(function ($query) {
-                        $query->where(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'd' . Auth::user()->id . ",%")->orWhere(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'e' . Auth::user()->id . ",%")->orWhere('user_id', Auth::user()->id);
+                    $protocols = Protocol::where(function ($query) {
+                        $query->where(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'd' . Auth::user()->id . ",%")->orWhere(DB::raw($this->diekperaiosiConcatRawStr()), 'like', "%" . 'e' . Auth::user()->id . ",%");
                     })->where(function ($query) use ($protocolnum, $etos) {
                         $query->where([['protocolnum', '>', $protocolnum], ['etos', $etos]])->orwhere('etos', ">", $etos);
-                    })->orderby('etos', 'ASC')->orderby('protocolnum', 'ASC')->skip(Config::getConfigValueOf('protocolArrowStep') - 1)->take(1)->get('id');
-                    if (count($protocol_id)) return redirect("home/" . $protocol_id[0]->id);
+                    })->orderby('etos', 'ASC')->orderby('protocolnum', 'ASC')->take($stepLimit)->get('id');
+                    if (count($protocols)) return redirect("home/" . $protocols->last()->id);
                     return redirect("home");
                 } else {
-                    $protocol_id = Protocol::where([['protocolnum', '>', $protocolnum], ['etos', $etos]])->orwhere('etos', ">", $etos)->orderby('etos', 'ASC')->orderby('protocolnum', 'ASC')->skip(Config::getConfigValueOf('protocolArrowStep') - 1)->take(1)->get('id');
-                    if (count($protocol_id)) return redirect("home/" . $protocol_id[0]->id);
+                    $protocols = Protocol::where([['protocolnum', '>', $protocolnum], ['etos', $etos]])->orwhere('etos', ">", $etos)->orderby('etos', 'ASC')->orderby('protocolnum', 'ASC')->take($stepLimit)->get('id');
+                    if (count($protocols)) return redirect("home/" . $protocols->last()->id);
                     return redirect("home");
                 }
             }
+
+
+
         }
         $notification = array(
             'message' => 'Δεν βρέθηκε Πρωτόκολλο να ικανοποιεί τα στοιχεία που δώσατε.',
@@ -1715,7 +1722,7 @@ class ProtocolController extends Controller
         $html = view('receiptProtocol', compact('protocol', 'protocoldate'))->render();
 
         Mail::send([], [], function ($message) use ($sendReplyTo, $html) {
-            $message->from(config('mail.from.address'));
+            $message->from(config('mail.from.address'), config('mail.from.name'));
             $message->to($sendReplyTo);
             $message->subject("Καταχώριση στο Ηλεκτρονικό Πρωτόκολλο.");
             $message->setBody($html, 'text/html');
@@ -2294,7 +2301,7 @@ class ProtocolController extends Controller
             $message .= "<li>Εισήχθηκαν $numCreatedAttachments συνημμένα αρχεία.</li>";
         }
         if ($numMissedAttachments) {
-            $message .= "<li>Παραλείφθηκαν $numMissedAttachments συνημμένα αρχεία.<br> Δοκιμαστε να τα εισάγετε στο Ηλ. Πρωτόκολλο χειροκίνητα αφού πρώτα τα αποθηκεύσετε στο δίσκο σας</li>
+            $message .= "<li>Παραλείφθηκαν $numMissedAttachments συνημμένα αρχεία.<br> Δοκιμαστε να τα εισάγετε στο Ηλεκτρονικό Πρωτόκολλο χειροκίνητα αφού πρώτα τα αποθηκεύσετε στο δίσκο σας</li>
             ";
         }
 
@@ -2323,7 +2330,7 @@ class ProtocolController extends Controller
             }
             $html = view('receiptEmail', compact('protocol', 'emaildate'))->render();
             Mail::send([], [], function ($message) use ($sendReplyTo, $html) {
-                $message->from(config('mail.from.address'));
+                $message->from(config('mail.from.address'), config('mail.from.name'));
                 $message->to($sendReplyTo);
                 $message->subject("Καταχώριση email στο Ηλεκτρονικό Πρωτόκολλο.");
                 $message->setBody($html, 'text/html');

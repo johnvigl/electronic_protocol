@@ -26,12 +26,18 @@
             cursor: not-allowed;
         }
 
+	.flex-center-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
     </style>
 
     <div class="{{ $wideListProtocol ? 'container-fluid' : 'container' }}">
         <div class="row">
             <div class="col-md-12 ">
-                <div class="panel panel-default">
+                <div class="panel panel-default" style= "border: none; box-shadow: none;">
                     @if (count($activeusers2show) > 1)
                         <div class="col-md-2 col-sm-2 small text-center">Ενεργοί χρήστες:
                             <strong>{{ count($activeusers2show) }}</strong>
@@ -44,110 +50,117 @@
                             @endforeach
                         </div>
                     @endif
-                    <div class="panel-heading h1 text-center col-md-1 col-sm-1 col-xs-1" {!! $titleColorStyle !!}>&nbsp;</div>
-                    <div class="panel-heading h1 text-center col-md-10 col-sm-10 col-xs-10" {!! $titleColorStyle !!}>
-                        {{ $protocoltitle }}</div>
+                    <div class="panel-heading h1 text-center col-md-1 col-sm-1 col-xs-1"
+                         {!! $titleColorStyle !!}
+                         style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 5px;">
+                        @if (!in_array(Auth::user()->role->role, ['Συγγραφέας', 'Αναγνώστης']) || (in_array(Auth::user()->role->role, ['Συγγραφέας', 'Αναγνώστης']) && !App\Http\Controllers\ProtocolController::limitProtocolAccessList()))
+                            <a href="{{ URL::to('/print') }}" class="" role="button" title="Εκτύπωση" style="display: block; line-height: 0;">
+                                <img src="{{ URL::to('/') }}/images/print.png" height="39" style="display: block;" />
+                            </a>
+                        @endif
+                    </div>
+                    <div class="panel-heading h1 text-center col-md-10 col-sm-10 col-xs-10"
+                         {!! $titleColorStyle !!}
+                         style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 5px;">
+                        {{ $protocoltitle }}
+                    </div>
                     <div id="emailNumDiv" class="panel-heading h1 text-center col-md-1 col-sm-1 col-xs-1"
-                        {!! $titleColorStyle !!}>&nbsp;</div>
-
+                         {!! $titleColorStyle !!}
+                         style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 5px;">
+                        <a href="{{ URL::to(config('landing-page.page.' . auth()->user()->role_id)) }}" class="active" role="button" title="Βιβλίο Πρωτόκολλου" style="display: block; line-height: 0;">
+                            <img src="{{ URL::to('/') }}/images/protocol.png" height="39" style="display: block;" />
+                        </a>
+                    </div>
                     <div class="panel-body">
-                        <div class="panel panel-default col-md-12 col-sm-12  ">
-
-                            <form name="myProtocolForm" id="myProtocolForm" class="form-horizontal" role="form"
+                        <div class="panel panel-default col-md-12 col-sm-12"  style="border: none; box-shadow: none;">
+			    <form name="myProtocolForm" id="myProtocolForm" class="form-horizontal" role="form"
                                 method="POST" action="{{ url('/home') }}{{ $protocol->id ? '/' . $protocol->id : '' }}"
-                                enctype="multipart/form-data">
+                                enctype="multipart/form-data" autocomplete="off">
                                 {{ csrf_field() }}
-
-                                <div class="row {{ $class }}">
-                                    <div class="col-md-1 col-sm-1  form-control-static  text-center">
-                                        @if (!in_array(Auth::user()->role->role, ['Συγγραφέας', 'Αναγνώστης']) || (in_array(Auth::user()->role->role, ['Συγγραφέας', 'Αναγνώστης']) && !App\Http\Controllers\ProtocolController::limitProtocolAccessList()))
-                                            <a href="{{ URL::to('/print') }}" class="" role="button"
-                                                title="Εκτύπωση"> <img src="{{ URL::to('/') }}/images/print.png"
-                                                    height=25 /></a>
-                                        @endif
-                                        <a href="javascript:chkfind()" class="active" role="button"
-                                            title="Αναζήτηση"> <img src="{{ URL::to('/') }}/images/find.ico"
-                                                height=25 /></a></td>
+				<div class="row {{ $class }} flex-center-row" style="margin-top: 10px; margin-bottom: 10px; margin-left:5px; margin-right: 5px; padding: 15px; border-radius: 12px; border: none !important; box-shadow: none !important;">
+                                    <div class="col-md-2 col-sm-2">
+                                        <div class="input-group">
+                                            <input id="find" type="text" class="form-control text-center inout" name="find"
+                                                title="Εισάγετε Αριθμό Πρωτόκολλου για μετάβαση" placeholder="Αριθ. Πρωτ." value="{{ old('find') ? old('find') : '' }}"
+                                                tabindex=-1 onkeypress="if(event.keyCode==13){chkfind(); return false;}">
+                                            <div class="input-group-btn"
+                                                style="padding-left: 5px;padding-right: 5px;cursor:pointer"
+                                                onclick="javascript:chkfind()"
+                                                title="Μετάβαση στο Πρωτόκολλο"><img
+                                                    src="{{ URL::to('/') }}/images/arrow-right.png" height=20 /></div>
+                                        </div>
                                     </div>
-                                    <div class="col-md-1 col-sm-1 ">
-                                        <input id="find" type="text" class="form-control text-center asd" name="find"
-                                            title="Αναζήτηση" placeholder="" value="{{ old('find') ? old('find') : '' }}"
-                                            tabindex=-1>
-                                    </div>
+                                    <div class="col-md-8 col-sm-8" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="flex: 1;"></div>
+                                        <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex: 2;">
+                                            <a href="javascript:periigisi('bb')" class="active" role="button" title="- {{ $protocolArrowStep }}">
+                                                <img src="{{ URL::to('/') }}/images/arrow-left-double.png" height="25" />
+                                            </a>
+                                            <a href="javascript:periigisi('b')" class="active" role="button" title="- 1">
+                                                <img src="{{ URL::to('/') }}/images/arrow-left.png" height="25" />
+                                            </a>
 
-                                    <div class="col-md-7 col-sm-7 ">
-                                        <div class="row">
-                                            <div class="col-md-1 col-sm-1 form-control-static small text-center">
+					    <div hidden class="col-md-1 col-sm-1 form-control-static small text-center">
                                                 <strong>Έτος</strong>
                                             </div>
-                                            <div
-                                                class="col-md-3 col-sm-3 middle {{ $errors->has('etos') ? ' has-error' : '' }}">
+                                            <div hidden
+                                                class="col-md-2 col-sm-2 middle {{ $errors->has('etos') ? ' has-error' : '' }}">
                                                 <input id="etos" type="text" class="form-control input-lg text-center asd"
-                                                    name="etos" placeholder="etos"
+                                                    name="etos" placeholder=""
                                                     value="{{ old('etos') ? old('etos') : $newetos }}" required
                                                     tabindex=-1 {{ $readonly }}>
                                             </div>
-                                            <div class="col-md-1 col-sm-1 small text-center">
-                                                <strong>Αύξων<br>Αριθμός</strong>
-                                            </div>
-                                            <div
-                                                class="col-md-3 col-sm-3 middle {{ $errors->has('protocolnum') ? ' has-error' : '' }}">
+                                            <div class="{{ $errors->has('protocolnum') ? ' has-error' : '' }}">
                                                 <input id="protocolnum" type="text"
-                                                    class="form-control input-lg text-center asd text-bold {{ $newprotocolnumvisible }}"
-                                                    name="protocolnum" placeholder="num"
+                                                    class="form-control input-lg text-center asd {{ $newprotocolnumvisible }}"
+                                                    style="background-color: #eaeaea; border-radius: 6px; width: 120px; font-size: 40px; font-weight: normal;"
+                                                    name="protocolnum" placeholder=""
                                                     value="{{ old('protocolnum') ? old('protocolnum') : $newprotocolnum }}"
-                                                    title='1. Αύξων αριθμός' required tabindex=-1 {{ $readonly }}>
+                                                    title='Αύξων αριθμός' required tabindex=-1 {{ $readonly }}>
                                             </div>
-                                            <div class="col-md-1 col-sm-1 small text-center">
-                                                <strong>Ημνια<br>παραλαβής</strong>
-                                            </div>
-                                            <div
-                                                class="col-md-3 col-sm-3 middle {{ $errors->has('protocoldate') ? ' has-error' : '' }}">
+                                            <a href="javascript:periigisi('f')" class="active" role="button" title="+ 1">
+                                                <img src="{{ URL::to('/') }}/images/arrow-right.png" height="25" />
+                                            </a>
+                                            <a href="javascript:periigisi('ff')" class="active" role="button" title="+ {{ $protocolArrowStep }}">
+                                                <img src="{{ URL::to('/') }}/images/arrow-right-double.png" height="25" />
+                                            </a>
+                                        </div>
+
+                                        <div style="display: flex; justify-content: flex-end; align-items: center; flex: 1;">
+                                            <div class="{{ $errors->has('protocoldate') ? ' has-error' : '' }}">
                                                 <input id="protocoldate" type="text"
-                                                    class="form-control input-lg text-center asd" name="protocoldate"
-                                                    placeholder="date"
+                                                    class="form-control input-lg text-center asd text-bold" name="protocoldate"
+                                                    style="background-color: #eaeaea; border-radius: 6px; width: 160px; font-size: 25px; font-weight: normal;"
+                                                    placeholder=""
                                                     value="{{ old('protocoldate') ? old('protocoldate') : $newprotocoldate }}"
-                                                    title='2. Ημερομηνία παραλαβής εγγράφου' required tabindex=-1
-                                                    {{ $readonly }}>
+                                                    title='Ημερομηνία' required tabindex=-1 {{ $readonly }}>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-2 col-sm-2 text-center ">
-                                        <a href="javascript:periigisi('bb')" class="active" role="button"
-                                            title="- {{ $protocolArrowStep }}"> <img
-                                                src="{{ URL::to('/') }}/images/arrow-left-double.png" height=13 /></a>
-                                        <a href="javascript:periigisi('ff')" class="active" role="button"
-                                            title="+ {{ $protocolArrowStep }}"> <img
-                                                src="{{ URL::to('/') }}/images/arrow-right-double.png"
-                                                height=13 /></a><br>
-                                        <a href="javascript:periigisi('b')" class="active" role="button"
-                                            title="- 1"> <img src="{{ URL::to('/') }}/images/arrow-left.png"
-                                                height=13 /></a>
-                                        <a href="javascript:periigisi('f')" class="active" role="button"
-                                            title="+ 1"> <img src="{{ URL::to('/') }}/images/arrow-right.png"
-                                                height=13 /></a>
-                                    </div>
-                                    <div class="col-md-1 col-sm-1 text-center  form-control-static ">
+                                    <div class="col-md-2 col-sm-2 text-right form-control-static ">
+                                        @if($protocol->id)
                                         <a href="{{ URL::to('/') }}/home" class="active" role="button"
-                                            title="Νέο"> <img src="{{ URL::to('/') }}/images/addnew.ico" height=25 /></a>
-                                        @if($protocol->id) 
+                                            title="Νέο"> <img src="{{ URL::to('/') }}/images/addnew.ico" height=30 /></a>
                                         <a href="{{ url('/home') }}{{ $protocol->id ? '/' . $protocol->id . '/1' : '' }}" class="active" role="button"
-                                            title="Αντιγραφή ως Νέο"> <img src="{{ URL::to('/') }}/images/copy-stamp.png" height=25 /></a>
+                                            title="Αντιγραφή ως Νέο"> <img src="{{ URL::to('/') }}/images/copy-stamp.png" height=30 /></a>
                                         @endif
                                         <a href="javascript:formSubmit()" class="{{ $submitVisible }}" role="button"
                                             title="Αποθήκευση"> <img src="{{ URL::to('/') }}/images/save.ico"
-                                                height=25 /></a>
+                                                height=30 /></a>
+                                        <a href="javascript:document.forms['myProtocolForm'].reset();"
+                                            class="active" role="button" title="Εκκαθάριση φόρμας" tabindex=-1> <img
+                                                src="{{ URL::to('/') }}/images/clear.ico" height=30 /></a>
                                     </div>
                                 </div>
-
-                                <div class="row ">
-                                    <div class="col-md-1 col-sm-1 form-control-static small text-center">
+                                <div class="row flex-center-row" style="margin-top: 0px; padding-top: 5px; padding-bottom: 5px;">
+                                    <div class="col-md-1 col-sm-1 form-control-static small text-center" style="padding-left: 5; padding-right: 0;">
                                         <strong>Φάκελος</strong>
                                     </div>
-                                    <div class="col-md-2 col-sm-2 {{ $errors->has('fakelos') ? ' has-error' : '' }}">
+                                    <div class="col-md-5 col-sm-5 {{ $errors->has('fakelos') ? ' has-error' : '' }}">
                                         <select id="fakelos" class="form-control selectpicker" data-live-search="true"
                                             liveSearchNormalize="true" name="fakelos" autofocus
-                                            data-value="{{ $protocol->fakelos }}"
+                                            title="Επιλέξτε φάκελο"
+					    data-value="{{ $protocol->fakelos }}"
                                             @if ($headReadonly) onchange="this.value = this.getAttribute('data-value');" disabled="disabled"  @else onchange='getKeep4Fakelos()' @endif>
                                             @if (!$protocol->attachments()->count())
                                                 <option value=''></option>
@@ -165,93 +178,76 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-1 col-sm-1 form-control-static small text-center">
+                                    <div class="col-md-1 col-sm-1 form-control-static small text-center" style="padding-left: 0; padding-right: 0;">
                                         <strong>Θέμα</strong>
                                     </div>
                                     <div id="themaDiv"
-                                        class="col-md-7 col-sm-7 middle {{ $errors->has('thema') ? ' has-error' : '' }}">
+                                        class="col-md-5 col-sm-5 middle {{ $errors->has('thema') ? ' has-error' : '' }}">
                                         <input id="thema" oninput="getValues(this.id, 'thema', 'themaList', 0)" type="text"
-                                            class="form-control inout" name="thema" placeholder="thema"
+                                            class="form-control inout" name="thema" placeholder=""
                                             value="{{ old('thema') ? old('thema') : $protocol->thema }}" title='Θέμα'
                                             {{ $headReadonly }}>
                                         <div id="themaList" class="col-md-12 col-sm-12"></div>
                                     </div>
-                                    <div class="col-md-1 col-sm-1 text-center">
-                                        @if ($protocol->id)
-                                            <a href="javascript:chkprotocoldelete('{{ $protocol->id }}','{{ $protocol->etos }}','{{ $protocol->protocolnum }}')"
-                                                class="{{ $delVisible }}" role="button" title="Διαγραφή Πρωτοκόλλου"
-                                                tabindex=-1> <img src="{{ URL::to('/') }}/images/delete.ico"
-                                                    height="20" /></a>
-                                            <a href="javascript:receiptToEmail()" class="{{ $submitVisible }}"
-                                                role="button" title="Απόδειξη παραλαβής με email" tabindex=-1> <img
-                                                    src="{{ URL::to('/') }}/images/receipt-email.png" height="20" /></a>
-                                            <a href="{{ URL::to('/') }}/receipt/{{ $protocol->id }}"
-                                                class="{{ $submitVisible }}" role="button"
-                                                title="Απόδειξη παραλαβής εκτύπωση" target="_blank" tabindex=-1> <img
-                                                    src="{{ URL::to('/') }}/images/receipt.png" height="20" /></a>
-                                        @endif
-                                        <a href="javascript:document.forms['myProtocolForm'].reset();"
-                                            class="active" role="button" title="Καθάρισμα φόρμας" tabindex=-1> <img
-                                                src="{{ URL::to('/') }}/images/clear.ico" height="20" /></a>
-                                    </div>
                                 </div>
 
-                                <div class="row bg-success">
-                                    <div class="col-md-1 col-sm-1 small text-center">
-                                        <strong>Αριθ.<br>Εισερχ.</strong>
-                                    </div>
-                                    <div id="in_numDiv"
-                                        class="col-md-2 col-sm-2 {{ $errors->has('in_num') ? ' has-error' : '' }}">
-                                        <input id="in_num" type="text" class="form-control text-center inout" name="in_num"
-                                            placeholder="in_num"
-                                            value="{{ old('in_num') ? old('in_num') : $protocol->in_num }}"
-                                            title='3. Αριθμός εισερχομένου εγγράφου' {{ $inReadonly }}>
-                                    </div>
-                                    <div class="col-md-1 col-sm-1 small text-center">
-                                        <strong>Ημνία<br>Εισερχ.</strong>
+                                <div class="row bg-success flex-center-row" style="margin-top: 10px; padding-top: 10px; padding-bottom: 5px; border-radius: 12px 12px 0 0;">
+                                    <div class="col-md-1 col-sm-1 small text-center" style="padding-left: 5; padding-right: 0;">
+                                        <strong>Ημερομηνία Εισερχομένου</strong>
                                     </div>
                                     <div id="in_dateDiv"
                                         class="col-md-2 col-sm-2 {{ $errors->has('in_date') ? ' has-error' : '' }}">
                                         <input id="in_date" type="text"
                                             class="form-control @if (!$inReadonly) datepicker @endif text-center inout"
-                                            name="in_date" placeholder="in_date"
-                                            value="{{ old('in_date') ? old('in_date') : $in_date }}"
-                                            title='5. Χρονολογία εισερχομένου εγγράφου' {{ $inReadonly }}>
+                                            name="in_date" placeholder=""
+                                            value="{{ $errors->any() ? old('in_date') : ($in_date ? $in_date : (request()->is('home') ? \Carbon\Carbon::now()->format('d/m/Y') : '')) }}"
+					    title='Ημερομηνία εισερχομένου εγγράφου' {{ $inReadonly }}>
                                     </div>
-                                    <div class="col-md-1 col-sm-1 small text-center">
-                                        <strong>Τόπος<br>Έκδοσης</strong>
+                                    <div class="col-md-1 col-sm-1 small text-center" style="padding-left: 0; padding-right: 0;">
+                                        <strong>Αριθμός Εισερχομένου</strong>
+                                    </div>
+                                    <div id="in_numDiv"
+                                        class="col-md-2 col-sm-2 {{ $errors->has('in_num') ? ' has-error' : '' }}">
+                                        <input id="in_num" type="text" class="form-control text-center inout" name="in_num"
+                                            placeholder=""
+                                            value="{{ old('in_num') ? old('in_num') : $protocol->in_num }}"
+                                            title='Αριθμός εισερχομένου εγγράφου' {{ $inReadonly }}>
+                                    </div>
+
+                                    <div class="col-md-1 col-sm-1 small text-center" style="padding-left: 0; padding-right: 0;">
+                                        <strong>Τόπος Έκδοσης</strong>
                                     </div>
                                     <div id="in_topos_ekdosisDiv"
                                         class="col-md-5 col-sm-5 {{ $errors->has('in_topos_ekdosis') ? ' has-error' : '' }}">
                                         <input id="in_topos_ekdosis"
                                             oninput="getValues(this.id, 'in_topos_ekdosis', 'in_topos_ekdosisList', 0)"
                                             type="text" class="form-control inout" name="in_topos_ekdosis"
-                                            placeholder="in_topos_ekdosis"
+                                            placeholder=""
                                             value="{{ old('in_topos_ekdosis') ? old('in_topos_ekdosis') : $protocol->in_topos_ekdosis }}"
-                                            title='4. Τόπος που εκδόθηκε' {{ $inReadonly }}>
+                                            title='Τόπος που εκδόθηκε' {{ $inReadonly }}>
                                         <div id="in_topos_ekdosisList" class="col-md-12 col-sm-12"></div>
                                     </div>
                                 </div>
 
-                                <div class="row bg-success">
+                                <div class="row bg-success" style="padding-top: 5px; padding-bottom: 5px; border-radius: 0 0 12px 12px;">
                                     <div class="col-md-6 col-sm-6 ">
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center">
-                                                <strong>Αρχή<br>Έκδοσης</strong>
+                                        <div class="row flex-center-row" style="padding-top: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center" style="padding-left: 5; padding-right: 0;">
+                                                <strong>Αρχή Έκδοσης</strong>
                                             </div>
                                             <div id="in_arxi_ekdosisDiv"
                                                 class="col-md-10 col-sm-10 {{ $errors->has('in_arxi_ekdosis') ? ' has-error' : '' }}">
                                                 <input id="in_arxi_ekdosis"
                                                     oninput="getValues(this.id, 'in_arxi_ekdosis', 'in_arxi_ekdosisList', 0)"
                                                     type="text" class="form-control inout" name="in_arxi_ekdosis"
-                                                    placeholder="in_arxi_ekdosis"
+                                                    placeholder=""
                                                     value="{{ old('in_arxi_ekdosis') ? old('in_arxi_ekdosis') : $protocol->in_arxi_ekdosis }}"
-                                                    title='5. Αρχή που το έχει εκδώσει' {{ $inReadonly }}>
+                                                    title='Αρχή που το έχει εκδώσει' {{ $inReadonly }}>
                                                 <div id="in_arxi_ekdosisList" class="col-md-12 col-sm-12"></div>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center form-control-static">
+                                        <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center form-control-static" style="padding-left: 5; padding-right: 0;">
                                                 <strong>Παραλήπτης</strong>
                                             </div>
                                             <div id="in_paraliptisDiv"
@@ -259,38 +255,87 @@
                                                 <input id="in_paraliptis"
                                                     oninput="getValues(this.id, 'in_paraliptis', 'in_paraliptisList', 0)"
                                                     type="text" class="form-control inout" name="in_paraliptis"
-                                                    placeholder="in_paraliptis"
+                                                    placeholder=""
                                                     value="{{ old('in_paraliptis') ? old('in_paraliptis') : $protocol->in_paraliptis }}"
-                                                    title='7. Διεύθυνση, τμήμα, γραφείο ή πρόσωπο στο οποίο δόθηκε'
+                                                    title='Διεύθυνση, τμήμα, γραφείο ή πρόσωπο στο οποίο δόθηκε'
                                                     {{ $inReadonly }}>
                                                 <div id="in_paraliptisList" class="col-md-12 col-sm-12"></div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-sm-6 ">
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center form-control-static">
+                                        <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center form-control-static" style="padding-left: 0; padding-right: 0;">
                                                 <strong>Περίληψη</strong>
                                             </div>
                                             <div
                                                 class="col-md-10 col-sm-10 {{ $errors->has('in_perilipsi') ? ' has-error' : '' }}">
                                                 <textarea id="in_perilipsi" type="text" class="form-control inout"
-                                                    name="in_perilipsi" placeholder="in_perilipsi" value=""
-                                                    title='6. Περίληψη εισερχομένου εγγράφου'
+                                                    name="in_perilipsi" rows="3" placeholder="" value=""
+                                                    style="min-height: 74px; resize: vertical;"
+						    title='Περίληψη εισερχομένου εγγράφου'
                                                     {{ $inReadonly }}>{{ old('in_perilipsi') ? old('in_perilipsi') : $protocol->in_perilipsi }}</textarea>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="row ">
-                                    <div class="col-md-1 col-sm-1 small text-center form-control-static">
-                                        <strong>Διεκπεραίωση</strong>
+
+                                <div class="row bg-info" style="margin-top: 15px; padding-top: 5px; padding-bottom: 5px; border-radius: 12px;">
+                                    <div class="col-md-6 col-sm-6 ">
+                                        <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center " style="padding-left: 5; padding-right: 0;">
+                                                <strong>Ημερομηνία Εξερχομένου</strong>
+                                            </div>
+                                            <div id="out_dateDiv"
+                                                class="col-md-4 col-sm-4 {{ $errors->has('out_date') ? ' has-error' : '' }}">
+                                                <input id="out_date" type="text"
+                                                    class="form-control  @if (!$outReadonly) datepicker @endif  text-center inout"
+                                                    name="out_date" placeholder=""
+						    value="{{ $errors->any() ? old('out_date') : ($out_date ? $out_date : (request()->is('home') ? \Carbon\Carbon::now()->format('d/m/Y') : '')) }}"
+                                                    title='Ημερομηνία εξερχομένου εγγράφου' {{ $outReadonly }}>
+                                            </div>
+                                        </div>
+                                        <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center form-control-static" style="padding-left: 5; padding-right: 0;">
+                                                <strong>Προς:</strong>
+                                            </div>
+                                            <div id="out_toDiv"
+                                                class="col-md-10 col-sm-10 {{ $errors->has('out_to') ? ' has-error' : '' }}">
+                                                <input id="out_to" oninput="getValues(this.id, 'out_to', 'out_toList', 0)"
+                                                    type="text" class="form-control inout" name="out_to"
+                                                    placeholder=""
+                                                    value="{{ old('out_to') ? old('out_to') : $protocol->out_to }}"
+                                                    title='Αρχή στην οποία απευθύνεται' {{ $outReadonly }}>
+                                                <div id="out_toList" class="col-md-12 col-sm-12"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 ">
+                                        <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center form-control-static" style="padding-left: 0; padding-right: 0;">
+                                                <strong>Περίληψη</strong>
+                                            </div>
+                                            <div
+                                                class="col-md-10 col-sm-10 {{ $errors->has('out_perilipsi') ? ' has-error' : '' }}">
+                                                <textarea id="out_perilipsi" type="text" class="form-control inout"
+                                                    name="out_perilipsi" rows="3" placeholder="" value=""
+                                                    title='Περίληψη εξερχομένου εγγράφου'
+						    style="min-height: 74px; resize: vertical;"
+                                                    {{ $outReadonly }}>{{ old('out_perilipsi') ? old('out_perilipsi') : $protocol->out_perilipsi }}</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="background-color: #f5f5f5; border-radius: 12px; margin-top: 15px; padding-left: 15px; padding-right: 15px; padding-top: 5px; margin-left: -15px; margin-right: -15px; clear: both;">
+                                <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                    <div class="col-md-1 col-sm-1 small text-center form-control-static" style="padding-left: 5; padding-right: 0;">
+                                        <strong>Διεκπεραίωση Ενημέρωση</strong>
                                     </div>
                                     <input id="sendEmailTo" name="sendEmailTo" type="hidden" value="" />
                                     @if ($forbidenChangeDiekperaiosiSelect)
                                         <div
-                                            class="col-md-3 col-sm-3 {{ $errors->has('diekperaiosi') ? ' has-error' : '' }}">
+                                            class="col-md-2 col-sm-2 {{ $errors->has('diekperaiosi') ? ' has-error' : '' }}">
                                             <select id="diekperaiosi" multiple class="form-control selectpicker"
                                                 style="text-overflow:hidden;" name="diekperaiosi[]"
                                                 title='Διεκπεραίωση - Ενημέρωση'
@@ -311,247 +356,170 @@
                                                 </optgroup>
                                             </select>
                                         </div>
-                                    @else
-                                        <div
-                                            class="col-md-3 col-sm-3 {{ $errors->has('diekperaiosi') ? ' has-error' : '' }}">
-                                            <div class="row">
-                                                <div class="col=md-11 col-sm-11">
-                                                    <select id="diekperaiosi" multiple class="form-control selectpicker"
-                                                        style="text-overflow:hidden;" name="diekperaiosi[]"
-                                                        title='Διεκπεραίωση - Ενημέρωση'
-                                                        data-value="{{ $protocol->diekperaiosi }}">
-                                                        <optgroup label="Διεκπεραίωση" data-max-options="1">
-                                                            @foreach ($writers_admins as $writer_admin)
-                                                                <option value='d{{ $writer_admin->id }}'
-                                                                    @if (strpos($protocol->diekperaiosi . ',', 'd' . $writer_admin->id . ',') !== false) selected @endif>
-                                                                    {{ $writer_admin->name }}</option>
-                                                            @endforeach
-                                                        </optgroup>
-                                                        <optgroup label="Ενημέρωση">
-                                                            @foreach ($writers_admins as $writer_admin)
-                                                                <option value='e{{ $writer_admin->id }}'
-                                                                    @if (strpos($protocol->diekperaiosi . ',', 'e' . $writer_admin->id . ',') !== false) selected @endif>
-                                                                    {{ $writer_admin->name }}</option>
-                                                            @endforeach
-                                                        </optgroup>
-                                                    </select>
-                                                </div>
-                                                <div class="col=md-1 col-sm-1 form-control-static"
-                                                    style="padding-left: 5px;padding-right: 5px;cursor:pointer"
-                                                    onclick="javascript:anathesiSe()" title="Ανάθεση πρωτοκόλλου"><img
-                                                        src="{{ URL::to('/') }}/images/todo.png" height=20 /></div>
-                                            </div>
+				    @else
+                                        <div class="col-md-2 col-sm-2 {{ $errors->has('diekperaiosi') ? ' has-error' : '' }}">
+                                            <select id="diekperaiosi" multiple class="form-control selectpicker"
+                                                style="text-overflow:hidden;" name="diekperaiosi[]"
+                                                title='Επιλέξτε'
+						placeholder=''
+                                                data-value="{{ $protocol->diekperaiosi }}">
+                                                <optgroup label="Διεκπεραίωση" data-max-options="1">
+                                                    @foreach ($writers_admins as $writer_admin)
+                                                        <option value='d{{ $writer_admin->id }}'
+                                                            @if (strpos($protocol->diekperaiosi . ',', 'd' . $writer_admin->id . ',') !== false) selected @endif>
+                                                            {{ $writer_admin->name }}</option>
+                                                    @endforeach
+                                                </optgroup>
+                                                <optgroup label="Ενημέρωση">
+                                                    @foreach ($writers_admins as $writer_admin)
+                                                        <option value='e{{ $writer_admin->id }}'
+                                                            @if (strpos($protocol->diekperaiosi . ',', 'e' . $writer_admin->id . ',') !== false) selected @endif>
+                                                            {{ $writer_admin->name }}</option>
+                                                    @endforeach
+                                                </optgroup>
+                                            </select>
                                         </div>
                                     @endif
-
-                                    <div class="col-md-1 col-sm-1 small text-center">
-                                        <strong>Διεκπεραίωση<br>έως Ημνία</strong>
+                                    <div class="col-md-1 col-sm-1 small text-center" style="padding-left: 0; padding-right: 0;">
+                                        <strong>Προθεσμία<br>(ημερομηνία)</strong>
                                     </div>
-                                    
-                                             <div id="diekp_eosDiv"
-                                                class="col-md-1 col-sm-1 {{ $errors->has('diekp_eos') ? ' has-error' : '' }}">
-                                                    <input id="diekp_eos" type="text" 
-                                                        data-value="{{ $diekp_eos }}"
-                                                        class="form-control @if ( !$forbidenChangeDiekperaiosiSelect) datepicker @endif text-center inout"
-                                                        name="diekp_eos" placeholder="diekp_eos"
-                                                        value="{{ old('diekp_eos') ? old('diekp_eos') : $diekp_eos }}"
-                                                        title='11. Διεκπεραίωση έως την Ημνία' 
-                                                        @if ($forbidenChangeDiekperaiosiSelect) readonly @endif>
+                                    <div id="diekp_eosDiv"
+                                        class="col-md-2 col-sm-2 {{ $errors->has('diekp_eos') ? ' has-error' : '' }}">
+                                            <input id="diekp_eos" type="text"
+                                                data-value="{{ $diekp_eos }}"
+                                                class="form-control @if ( !$forbidenChangeDiekperaiosiSelect) datepicker @endif text-center inout"
+                                                name="diekp_eos" placeholder=""
+                                                value="{{ old('diekp_eos') ? old('diekp_eos') : $diekp_eos }}"
+                                                title='Διεκπεραίωση έως την Ημερομηνία'
+                                                @if ($forbidenChangeDiekperaiosiSelect) readonly @endif>
                                     </div>
 
-
-                                    <div class="col-md-1 col-sm-1 small text-center">
-                                        <strong>Διεκπεραιώθηκε<br>την Ημνία </strong>
+				    <div class="col-md-1 col-sm-1 small text-center" style="padding-left: 0; padding-right: 0;">
+                                        <strong>Διεκπεραιώθηκε<br>(ημερομηνία)</strong>
                                     </div>
-
-                                    <div class="col-md-5 col-sm-5">
-                                        <div class="row">
-                                            <div id="diekp_dateDiv"
-                                                class="col-md-4 col-sm-4 {{ $errors->has('diekp_date') ? ' has-error' : '' }}">
-                                                <div class="input-group">
-                                                    <input id="diekp_date" type="text"
-                                                        class="form-control  @if (!$diekpDateReadonly) datepicker @endif  text-center inout"
-                                                        name="diekp_date" placeholder="diekp_date"
-                                                        value="{{ old('diekp_date') ? old('diekp_date') : $diekp_date }}"
-                                                        title='11. Διεκπεραιώθηκε την Ημνία' {{ $diekpDateReadonly }}>
-                                                    <div class="input-group-btn {{ $readerVisible }}"
-                                                        style="padding-left: 5px;padding-right: 5px;cursor:pointer"
-                                                        onclick="javascript:setDiekperaiomeno()"
-                                                        title="Σήμανση ως Διεκπεραιωμένο"><img
-                                                            src="{{ URL::to('/') }}/images/done.png" height=20 /></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-2 col-sm-2 small text-center">
-                                                <strong>Σχετικοί<br>αριθμοί</strong>
-                                            </div>
-                                            <div
-                                                class="col-md-6 col-sm-6 {{ $errors->has('sxetiko') ? ' has-error' : '' }}">
-                                                <div class="input-group">
-                                                    <input id="sxetiko"
-                                                        oninput="getValues(this.id, 'sxetiko', 'sxetikoList', 1)"
-                                                        type="text" class="form-control text-center inout" name="sxetiko"
-                                                        placeholder="sxetiko"
-                                                        value="{{ old('sxetiko') ? old('sxetiko') : $protocol->sxetiko }}"
-                                                        title='12. Σχετικοί αριθμοί' {{ $outReadonly }}>
-                                                    <div class="input-group-btn"
-                                                        style="padding-left: 5px;padding-right: 5px;cursor:pointer"
-                                                        onclick="javascript:findSxetiko()"
-                                                        title="Μετάβαση στο σχετικό Πρωτόκολλο"><img
-                                                            src="{{ URL::to('/') }}/images/find.ico" height=20 /></div>
-                                                </div>
-                                                <div id="sxetikoList" class="col-md-12 col-sm-12"></div>
-                                            </div>
+                                    <div id="diekp_dateDiv" class="col-md-2 col-sm-2 {{ $errors->has('diekp_date') ? ' has-error' : '' }}">
+                                        <div class="input-group" style="width: 100%;">
+                                            <input id="diekp_date" type="text"
+                                                class="form-control  @if (!$diekpDateReadonly) datepicker @endif  text-center inout"
+                                                name="diekp_date" placeholder=""
+                                                value="{{ old('diekp_date') ? old('diekp_date') : $diekp_date }}"
+                                                title='Διεκπεραιώθηκε την Ημερομηνία' {{ $diekpDateReadonly }}>
+                                            <div class="input-group-btn {{ $readerVisible }}"
+                                                style="padding-left: 5px;padding-right: 5px;cursor:pointer"
+                                                onclick="javascript:setDiekperaiomeno()"
+                                                title="Σήμανση ως Διεκπεραιωμένο"><img
+                                                    src="{{ URL::to('/') }}/images/done.png" height=20 /></div>
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-1 col-sm-1 small text-center" style="padding-left: 0; padding-right: 0;">
+                                        <strong>Σχετικός αριθμός</strong>
+                                    </div>
+                                    <div class="col-md-2 col-sm-2 {{ $errors->has('sxetiko') ? ' has-error' : '' }}">
+                                        <div class="input-group">
+                                            <input id="sxetiko" oninput="getValues(this.id, 'sxetiko', 'sxetikoList', 1)"
+                                                type="text" class="form-control text-center inout" name="sxetiko"
+                                                placeholder=""
+                                                value="{{ old('sxetiko') ? old('sxetiko') : $protocol->sxetiko }}"
+                                                title='Σχετικός αριθμός Πρωτοκόλλου' {{ $outReadonly }}>
+                                            <div class="input-group-btn"
+                                                style="padding-left: 5px;padding-right: 5px;cursor:pointer"
+                                                onclick="javascript:findSxetiko()"
+                                                title="Μετάβαση στο σχετικό Πρωτόκολλο"><img
+                                                    src="{{ URL::to('/') }}/images/find.ico" height=20 /></div>
+                                        </div>
+                                        <div id="sxetikoList" class="col-md-12 col-sm-12"></div>
                                     </div>
                                 </div>
-
-                                <div class="row bg-info">
-                                    <div class="col-md-6 col-sm-6 ">
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center form-control-static">
-                                                <strong>Απευθύνεται</strong>
-                                            </div>
-                                            <div id="out_toDiv"
-                                                class="col-md-10 col-sm-10 {{ $errors->has('out_to') ? ' has-error' : '' }}">
-                                                <input id="out_to" oninput="getValues(this.id, 'out_to', 'out_toList', 0)"
-                                                    type="text" class="form-control inout" name="out_to"
-                                                    placeholder="out_to"
-                                                    value="{{ old('out_to') ? old('out_to') : $protocol->out_to }}"
-                                                    title='8. Αρχή στην οποία απευθύνεται' {{ $outReadonly }}>
-                                                <div id="out_toList" class="col-md-12 col-sm-12"></div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div
-                                                class="col-md-2 col-sm-2 col-md-offset-3 col-sm-offset-3 small text-center ">
-                                                <strong>Ημνία<br>Εξερχ.</strong>
-                                            </div>
-                                            <div id="out_dateDiv"
-                                                class="col-md-4 col-sm-4 {{ $errors->has('out_date') ? ' has-error' : '' }}">
-                                                <input id="out_date" type="text"
-                                                    class="form-control  @if (!$outReadonly) datepicker @endif  text-center inout"
-                                                    name="out_date" placeholder="out_date"
-                                                    value="{{ old('out_date') ? old('out_date') : $out_date }}"
-                                                    title='10. Χρονολογία εξερχομένου εγγράφου' {{ $outReadonly }}>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6 ">
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center form-control-static">
-                                                <strong>Περίληψη</strong>
-                                            </div>
-                                            <div
-                                                class="col-md-10 col-sm-10 {{ $errors->has('out_perilipsi') ? ' has-error' : '' }}">
-                                                <textarea id="out_perilipsi" type="text" class="form-control inout"
-                                                    name="out_perilipsi" placeholder="out_perilipsi" value=""
-                                                    title='9. Περίληψη εξερχομένου εγγράφου'
-                                                    {{ $outReadonly }}>{{ old('out_perilipsi') ? old('out_perilipsi') : $protocol->out_perilipsi }}</textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
 
                                 <div class="row ">
                                     <div class="col-md-6 col-sm-6 ">
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center form-control-static">
+                                        <div class="row flex-center-row" style="padding-top: 10px;">
+                                            <div class="col-md-2 col-sm-2 small text-center form-control-static" style="padding-left: 5; padding-right: 0;">
                                                 <strong>Παρατηρήσεις</strong>
                                             </div>
                                             <div
                                                 class="col-md-10 col-sm-10 {{ $errors->has('paratiriseis') ? ' has-error' : '' }}">
                                                 <textarea id="paratiriseis" type="text" class="form-control inout"
-                                                    name="paratiriseis" placeholder="paratiriseis" title='Παρατηρήσεις'
-                                                    {{ $outReadonly }}>{{ old('paratiriseis') ? old('paratiriseis') : $protocol->paratiriseis }}</textarea>
+                                                    name="paratiriseis" rows="3" placeholder="" title='Παρατηρήσεις'
+                                                    style="min-height: 74px; resize: vertical;"
+						    {{ $outReadonly }}>{{ old('paratiriseis') ? old('paratiriseis') : $protocol->paratiriseis }}</textarea>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-sm-6 ">
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center ">
-                                                <strong>Λέξεις<br>κλειδιά</strong>
+                                        <div class="row flex-center-row" style="padding-top: 10px;">
+                                            <div class="col-md-2 col-sm-2 small text-center" style="padding-left: 0; padding-right: 0;">
+                                                <strong>Λέξεις κλειδιά</strong>
                                             </div>
                                             <div
                                                 class="col-md-10 col-sm-10 {{ $errors->has('keywords') ? ' has-error' : '' }}">
                                                 <input id="keywords"
                                                     oninput="getValues(this.id, 'keywords', 'keywordsList', 1)" type="text"
-                                                    class="form-control inout" name="keywords" placeholder="keywords"
+                                                    class="form-control inout" name="keywords" placeholder=""
                                                     value="{{ old('keywords') ? old('keywords') : $protocol->keywords }}"
-                                                    title='Παρατηρήσεις' {{ $outReadonly }}>
+                                                    title='Λέξεις-κλειδιά' {{ $outReadonly }}>
                                                 <div id="keywordsList" class="col-md-12 col-sm-12"></div>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-2 col-sm-2 small text-center "
-                                                title="Email για αποστολή Απόδειξης παραλαβής">
-                                                <strong>Απ.Παραλ.<br>στο email</strong>
+                                        <div class="row flex-center-row" style="padding-top: 5px; padding-bottom: 5px;">
+                                            <div class="col-md-2 col-sm-2 small text-center"
+                                                title="Email για αποστολή Απόδειξης Παραλαβής" style="padding-left: 0; padding-right: 0;">
+                                                <strong>Αποδεικτικό στο email</strong>
                                             </div>
                                             <div
                                                 class="col-md-10 col-sm-10 {{ $errors->has('reply_to_email') ? ' has-error' : '' }}">
                                                 <input id="reply_to_email" type="text" class="form-control inout"
-                                                    name="reply_to_email" placeholder="reply_to_email"
+                                                    name="reply_to_email" placeholder=""
                                                     value="{{ old('reply_to_email') ? old('reply_to_email') : '' }}"
-                                                    title='Συμπληρώστε το email στο οποίο θέλετε να στείλετε Απόδειξη παραλαβής'
+                                                    title='Email για αποστολή Απόδειξης Παραλαβής'
                                                     {{ $outReadonly }}>
                                                 <div id="reply_toList" class="col-md-12 col-sm-12"></div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="row ">
-                                    <div class="col-md-1 col-sm-1 small text-center form-control-static">
-                                        <strong>Συνημμένα</strong>
+                                <div class="row flex-center-row" style="padding-top: 5px;">
+                                    <div class="col-md-1 col-sm-1 small text-center form-control-static" style="padding-left: 5; padding-right: 0;">
+                                        <strong id="attachments_label">{{ $protocol->attachments()->count() > 0 ? 'Συνημμένα:' : 'Επισύναψη' }}</strong>
                                     </div>
-                                    <div id='show_arxeia' class="col-md-9 col-sm-9 form-control-static">
-                                        <ul class='list-inline'>
+                                    <div id='show_arxeia' class="col-md-11 col-sm-11 form-control-static">
+                                        <input id="file_inputs_count" type="hidden" class="form-control" name="file_inputs_count" value="0">
+                                        <ul class='list-inline' style="margin-bottom: 0;">
                                             @foreach ($protocol->attachments()->get() as $attachment)
                                                 <li>
                                                     @if ($attachment->name)
-                                                        <a href='{{ URL::to('/') }}/download/{{ $attachment->id }}'
-                                                            target="_blank"
-                                                            title="Λήψη {{ $attachment->name }}">{{ $attachment->name }}</a>
+                                                        <a href='{{ URL::to('/') }}/download/{{ $attachment->id }}' target="_blank" title="Λήψη {{ $attachment->name }}">{{ $attachment->name }}</a>
                                                     @endif
                                                     @if ($attachment->ada)
-                                                        <a href='{{ $diavgeiaUrl }}{{ $attachment->ada }}'
-                                                            target="_blank"
-                                                            title="Λήψη {{ $attachment->ada }}">{{ $attachment->ada }}</a>
+                                                        <a href='{{ $diavgeiaUrl }}{{ $attachment->ada }}' target="_blank" title="Λήψη {{ $attachment->ada }}">{{ $attachment->ada }}</a>
                                                     @endif
-                                                    <a href="javascript:chkdelete('{{ $attachment->id }}','{{ $attachment->name }}')"
-                                                        class="{{ $submitVisible }}"
-                                                        id='delatt{{ $attachment->id }}'
-                                                        title="Διαγραφή {{ $attachment->name ? $attachment->name : $attachment->ada }}">
-                                                        <img src="{{ URL::to('/') }}/images/delete.ico" alt="delete"
-                                                            height="13"> </a>
+                                                    <a href="javascript:chkdelete('{{ $attachment->id }}','{{ $attachment->name }}')" class="{{ $submitVisible }}" id='delatt{{ $attachment->id }}' title="Διαγραφή {{ $attachment->name ? $attachment->name : $attachment->ada }}">
+                                                        <img src="{{ URL::to('/') }}/images/delete.ico" alt="delete" height="13">
+                                                    </a>
                                                 </li>
                                             @endforeach
+                                            <li>
+                                                <a href="javascript:void(0);" onclick="getFileInputs()" class="{{ $submitVisible }}" role="button" title="Προσθήκη συνημμένων αρχείων">
+                                                    <img src="{{ URL::to('/') }}/images/attachment.png" height=25 />
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" id="clear_attachments_btn" onclick='$("#file_inputs_count").val(0);$("#show_protocol_file_inputs").empty();$("#keepdiv").addClass("hidden");$("#clear_attachments_btn").addClass("hidden");' class="{{ $submitVisible }} hidden" role="button" title="Εκκαθάριση αρχείων προς επισύναψη">
+                                                    <img src="{{ URL::to('/') }}/images/clear.ico" height="20" />
+                                                </a>
+                                            </li>
                                         </ul>
                                     </div>
-                                    <div class="col-md-2 col-sm-2 small text-right form-control-static">
-                                        <input id="file_inputs_count" type="hidden" class="form-control"
-                                            name="file_inputs_count" value="0">
-                                        <a href="#" onclick="getFileInputs()" class="{{ $submitVisible }}"
-                                            role="button" title="Προσθήκη συνημμένων αρχείων"> <img
-                                                src="{{ URL::to('/') }}/images/attachment.png" height=25 /></a>
-                                        <a href="#"
-                                            onclick='$("#file_inputs_count").val(0);$("#show_protocol_file_inputs").empty();$("#keepdiv").addClass("hidden")'
-                                            class="{{ $submitVisible }}" role="button"
-                                            title="Καθάρισμα συνημμένων αρχείων"> <img
-                                                src="{{ URL::to('/') }}/images/clear.ico" height="20" /></a>
-                                        <a href="{{ URL::to(config('landing-page.page.' . auth()->user()->role_id)) }}" class="active" role="button"
-                                            title="Λίστα Πρωτοκόλλου"> <img src="{{ URL::to('/') }}/images/protocol.png"
-                                                height=25 /></a>
-                                    </div>
                                 </div>
-                                <div id="keepdiv" class="row hidden">
+                                <div id="keepdiv" class="row hidden flex-center-row">
                                     <div class="col-md-5 col-sm-5 small form-control-static">
                                         <strong>Επιλέξτε αρχείο {!! ini_get('upload_max_filesize') ? '<span class="bg-primary padding-xs">έως ' . ini_get('upload_max_filesize') . '</span>' : '' !!}<br>ή πληκτρολογείστε ΑΔΑ</strong>
                                     </div>
                                     <div class="col-md-2 col-sm-2 small text-center form-control-static">
                                         @if(App\Config::getConfigValueOf('putStamp'))
                                         <strong>όχι εγγραφή Αρ.Πρ.&nbsp;</strong>
-                                        <input type="checkbox"  id="explicityNoStamp" name="explicityNoStamp" title="Nα μη γραφεί στα συνημμένα ο Αρ.Πρωτοκόλλου">
+                                        <input type="checkbox"  id="explicityNoStamp" name="explicityNoStamp" title="Nα μη γραφεί στα συνημμένα ο Αριθμός Πρωτόκολλου">
                                         @endif
                                     </div>
 
@@ -599,22 +567,23 @@
                                     @endforeach
                                     </select>
                                 </div>
-                        </div>
-                        <div class="row ">
-                            <div id="show_protocol_file_inputs" class="col-md-12 col-sm-12"></div>
-                        </div>
-                        </form>
+                            </div>
+                            <div class="row ">
+                                <div id="show_protocol_file_inputs" class="col-md-12 col-sm-12"></div>
+                            </div>
+			</div>
+			</form>
                     </div>
-                    <div class="col-md-6 col-sm-6 small text-left">
+                    <div class="col-md-10 col-sm-10 small text-left" style="padding-left: 5;">
                         @if ($showUserInfo == 1)
                             @if ($protocol->id)
                                 @if ($protocol->created_at == $protocol->updated_at)
-                                    Καταχωρίστηκε {{ $protocol->updated_at }}
+                                    Καταχωρίστηκε στις {{ $protocol->updated_at }}
                                     @if ($protocolUser)
                                         από {{ $protocolUser->username }}
                                     @endif
                                 @else
-                                    Ενημερώθηκε {{ $protocol->updated_at }}
+                                    Ενημερώθηκε στις {{ $protocol->updated_at }}
                                     @if ($protocolUser)
                                         από {{ $protocolUser->username }}
                                     @endif
@@ -623,7 +592,7 @@
                         @elseif($showUserInfo == 2)
                             @if ($protocol->id)
                                 @if ($protocol->created_at == $protocol->updated_at)
-                                    Καταχωρίστηκε {{ $protocol->updated_at }}
+                                    Καταχωρίστηκε στις {{ $protocol->updated_at }}
                                     @if ($protocolUser)
                                         από {{ $protocolUser->name }}
                                     @endif
@@ -636,21 +605,48 @@
                             @endif
                         @endif
                     </div>
+		    <div class="col-md-2 col-sm-2 text-right">
+                        @if ($protocol->id)
+                            <a href="javascript:chkprotocoldelete('{{ $protocol->id }}','{{ $protocol->etos }}','{{ $protocol->protocolnum }}')"
+                                class="{{ $delVisible }}" role="button" title="Διαγραφή Πρωτόκολλου"
+                                tabindex=-1> <img src="{{ URL::to('/') }}/images/delete.ico"
+                                    height="30" /></a>
+                            <a href="javascript:receiptToEmail()" class="{{ $submitVisible }}"
+                                role="button" title="Απόδειξη παραλαβής με email" tabindex=-1> <img
+                                   src="{{ URL::to('/') }}/images/receipt-email.png" height="30" /></a>
+                            <a href="{{ URL::to('/') }}/receipt/{{ $protocol->id }}"
+                                class="{{ $submitVisible }}" role="button"
+                                    title="Απόδειξη παραλαβής εκτύπωση" target="_blank" tabindex=-1> <img
+                                    src="{{ URL::to('/') }}/images/receipt.png" height="30" /></a>
+                        @endif
+                    </div>
+		    </div>
                     <div id='timer' class="col-md-6 col-sm-6 small text-right" title=''>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
     <script>
+
         function chkdelete(id, name) {
-            var html =
-                "<center><button type='button' id='confirmationRevertYes' class='btn btn-primary'>Ναί</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type='button' id='confirmationRevertNo' class='btn btn-primary'>Όχι</button></center></p>"
-            var msg = '<center><h4>Διαγραφή ?</h4><hr>Διαγραφή συννημένου ' + name + '. Είστε σίγουροι;<br>&nbsp;</center>'
+            var html = "<center><button type='button' id='confirmationRevertYes' class='btn btn-primary'>Ναί</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type='button' id='confirmationRevertNo' class='btn btn-primary'>Όχι</button></center></p>";
+            var msg = '<center><h4>Διαγραφή ?</h4><hr>Διαγραφή συνημμένου ' + name + '. Είστε σίγουροι;<br>&nbsp;</center>';
             var $toast = toastr.warning(html, msg);
             $toast.delegate('#confirmationRevertYes', 'click', function() {
-                $('#show_arxeia').load("{{ URL::to('/') }}" + "/attach/del/" + id);
+                // Κάνουμε κρυφή κλήση για διαγραφή στο παρασκήνιο (αντί για load όλου του HTML)
+                $.get("{{ URL::to('/') }}/attach/del/" + id, function(data) {
+                    // Εξαφανίζουμε το συγκεκριμένο αρχείο από την οθόνη
+                    $('#delatt' + id).closest('li').remove();
+                    // Ελέγχουμε πόσα εικονίδια διαγραφής (άρα και αρχεία) έμειναν
+                    var remainingAttachments = $('a[id^="delatt"]').length;
+                    // Αλλάζουμε την ετικέτα δυναμικά
+                    if (remainingAttachments === 0) {
+                        $('#attachments_label').text('Επισύναψη');
+                    } else {
+                        $('#attachments_label').text('Συνημμένα:');
+                    }
+                });
                 $toast.remove();
             });
             $toast.delegate('#confirmationRevertNo', 'click', function() {
@@ -661,7 +657,7 @@
         function chkprotocoldelete(id, etos, num) {
             var html =
                 "<center><button type='button' id='confirmationRevertYes' class='btn btn-primary'>Ναί</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type='button' id='confirmationRevertNo' class='btn btn-primary'>Όχι</button></center></p>"
-            var msg = '<center><h4>Διαγραφή ?</h4><hr>Διαγραφή πρωτοκόλλου με αριθμό ' + num + ' για το έτος ' + etos +
+            var msg = '<center><h4>Διαγραφή ?</h4><hr>Διαγραφή Πρωτόκολλου με αριθμό ' + num + ' για το έτος ' + etos +
                 '. Είστε σίγουροι;<br>&nbsp;</center>'
             var $toast = toastr.warning(html, msg);
             $toast.delegate('#confirmationRevertYes', 'click', function() {
@@ -699,6 +695,7 @@
             var num = $("#file_inputs_count").val()
             var fak = $("#fakelos").val()
             $("#keepdiv").removeClass('hidden')
+            $("#clear_attachments_btn").removeClass('hidden');
             $("#file_inputs_count").val(parseInt(num) + 1)
             $('#show_protocol_file_inputs').load("{{ URL::to('/') }}/getFileInputs/" + num);
         }
@@ -717,12 +714,12 @@
             interval = setInterval(function () {
             minutes = parseInt(timer / 60, 10)
             seconds = parseInt(timer % 60, 10)
-        
+
             //minutes = minutes < 10 ? "0" + minutes : minutes seconds=seconds < 10 ? "0" + seconds : seconds
-                display.textContent='Δυνατότητα επεξεργασίας: ' + minutes + ":" + seconds + ' λεπτά' 
+                display.textContent='Δυνατότητα επεξεργασίας: ' + minutes + ":" + seconds + ' λεπτά'
                 if (--timer < 0) {
-                    window.location.reload() } }, 1000) 
-                } 
+                    window.location.reload() } }, 1000)
+                }
         @endif
 
         window.onload = function() {
@@ -959,7 +956,7 @@
                             var html =
                                 "<center><button type='button' id='confirmRevertYes' class='btn btn-primary'>Ναί</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type='button' id='confirmRevertNo' class='btn btn-primary'>Όχι</button></center></p>"
                             var msg =
-                                "<center><h4>Ενημέρωση ...</h4><hr></center>Υπάρχει καταχωρημένο πρωτόκολλο με ίδιο<br><br>-> Αριθμό Εισερχομένου και<br>-> Ημ/νία Εισερχομένου<br><br>Θέλετε ωστόσο να προχωρήσετε;<br>&nbsp;"
+                                "<center><h4>Ενημέρωση ...</h4><hr></center>Υπάρχει καταχωρημένο Πρωτόκολλο με ίδιο<br><br>-> Αριθμό Εισερχομένου και<br>-> Ημ/νία Εισερχομένου<br><br>Θέλετε ωστόσο να προχωρήσετε;<br>&nbsp;"
                             var toast = toastr.info(html, msg);
                             toast.delegate('#confirmRevertYes', 'click', function() {
                                 @if ($protocol->id)
@@ -1095,11 +1092,11 @@
 
             if (!newId) {
                 toastr.error(
-                    "<center><h4>Λάθος !!!</h4></center><hr>Επιλέξτε σε ποιον θα ανατεθεί το πρωτόκολλο<br> &nbsp;")
+                    "<center><h4>Λάθος !!!</h4></center><hr>Επιλέξτε σε ποιον θα ανατεθεί το Πρωτόκολλο<br> &nbsp;")
                 return
             } else if (newId == oldId && newDateEos == oldDateEos) {
                 toastr.info(
-                    "<center><h4>Ενημέρωση !!!</h4></center><hr>Το παρόν πρωτόκολλο έχει ήδη ανατεθεί και έχουν ήδη ενημερωθεί οι επιλεγμένοι χρήστες<br> &nbsp;"
+                    "<center><h4>Ενημέρωση !!!</h4></center><hr>Το παρόν Πρωτόκολλο έχει ήδη ανατεθεί και έχουν ήδη ενημερωθεί οι επιλεγμένοι χρήστες<br> &nbsp;"
                 )
                 return
             }
@@ -1118,7 +1115,7 @@
                 },
                 error: function(data) {
                     toastr.error(
-                        "<center><h4>Λάθος !!!</h4><hr></center>Δεν κατέστη δυνατή η ανάθεση του πρωτοκόλλου<br>&nbsp;</center>"
+                        "<center><h4>Λάθος !!!</h4><hr></center>Δεν κατέστη δυνατή η ανάθεση του Πρωτόκολλου<br>&nbsp;</center>"
                     )
                 }
             });

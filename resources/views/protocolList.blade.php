@@ -84,14 +84,14 @@
                                                     ? (request()->get('sort') == 'desc'
                                                         ? '&#8657;&nbsp;&nbsp;'
                                                         : '&#8659;&nbsp;&nbsp;')
-                                                    : '' !!}Αυξ.Αριθ</strong>
+                                                    : '' !!}Αύξων Αριθμός</strong>
                                             <hr>
                                             <strong style="cursor:pointer"
                                                 onClick="setFieldSort('protocoldate')">{!! request()->get('field') == 'protocoldate'
                                                     ? (request()->get('sort') == 'desc'
                                                         ? '&#8657;&nbsp;&nbsp;'
                                                         : '&#8659;&nbsp;&nbsp;')
-                                                    : '' !!}Ημνία</strong>
+                                                    : '' !!}Ημερομηνία</strong>
                                         </div>
                                         <div class='col-md-5 col-sm-5'>
                                             <div class='row'>
@@ -132,7 +132,7 @@
                                                             ? (request()->get('sort') == 'desc'
                                                                 ? '&#8657;&nbsp;&nbsp;'
                                                                 : '&#8659;&nbsp;&nbsp;')
-                                                            : '' !!}&#x2727;Περίλ.Εισερχ.</strong>
+                                                            : '' !!}&#x2727;Περίληψη Εισερχομένων</strong>
                                                     <hr>
                                                     <strong style="cursor:pointer"
                                                         onClick="setFieldSort('in_paraliptis')">{!! request()->get('field') == 'in_paraliptis'
@@ -151,7 +151,7 @@
                                                             ? (request()->get('sort') == 'desc'
                                                                 ? '&#8657;&nbsp;&nbsp;'
                                                                 : '&#8659;&nbsp;&nbsp;')
-                                                            : '' !!}Ημ.Εξερχ.</strong>
+                                                            : '' !!}Ημερομηνία Εξερχομένων</strong>
                                                     <hr>
                                                     <strong style="cursor:pointer"
                                                         onClick="setFieldSort('out_to')">{!! request()->get('field') == 'out_to'
@@ -165,7 +165,7 @@
                                                             ? (request()->get('sort') == 'desc'
                                                                 ? '&#8657;&nbsp;&nbsp;'
                                                                 : '&#8659;&nbsp;&nbsp;')
-                                                            : '' !!}&#x2726;Περίλ.Εξερχ.</strong>
+                                                            : '' !!}&#x2726;Περίληψη Εξερχομένων</strong>
                                                 </div>
                                                 <div class='col-md-3 col-sm-3'>
                                                     <strong style="cursor:pointer"
@@ -180,14 +180,14 @@
                                                             ? (request()->get('sort') == 'desc'
                                                                 ? '&#8657;&nbsp;&nbsp;'
                                                                 : '&#8659;&nbsp;&nbsp;')
-                                                            : '' !!}&#x2727;Διεκπ.έως</strong>
+                                                            : '' !!}&#x2727;Διεκπεραίωση έως</strong>
                                                     <hr>
                                                     <strong style="cursor:pointer"
                                                         onClick="setFieldSort('diekp_date')">{!! request()->get('field') == 'diekp_date'
                                                             ? (request()->get('sort') == 'desc'
                                                                 ? '&#8657;&nbsp;&nbsp;'
                                                                 : '&#8659;&nbsp;&nbsp;')
-                                                            : '' !!}&#x2726;Ημ.Διεκπ.</strong>
+                                                            : '' !!}&#x2726;Ημερομηνία Διεκπεραίωσης</strong>
                                                 </div>
                                                 <div class='col-md-4 col-sm-4'>
                                                     <strong style="cursor:pointer"
@@ -202,7 +202,7 @@
                                                             ? (request()->get('sort') == 'desc'
                                                                 ? '&#8657;&nbsp;&nbsp;'
                                                                 : '&#8659;&nbsp;&nbsp;')
-                                                            : '' !!}&#x2727;Σχετ.αριθμοί</strong>
+                                                            : '' !!}&#x2727;Σχετικοί αριθμοί</strong>
                                                     <hr>
                                                     <strong style="cursor:pointer"
                                                         onClick="setFieldSort('paratiriseis')">{!! request()->get('field') == 'paratiriseis'
@@ -242,11 +242,11 @@
                                             role="button" title="Αντιγραφή ως Νέο"> <img
                                                 src="{{ URL::to('/') }}/images/copy-stamp.png" height="20" /></a>
                                         &nbsp;
-                                        <span title='Αυξων Αριθμός'>
+                                        <span title='Αύξων Αριθμός'>
                                             <strong>{{ $protocol->protocolnum }}</strong>
                                             <hr>
                                         </span>
-                                        <span title='Ημνία'>
+                                        <span title='Ημερομηνία'>
                                             {{ $protocol->protocoldate }}
                                         </span>
                                     </div>
@@ -254,7 +254,7 @@
                                         onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
                                         <div class='row'>
                                             <div class='col-md-5 col-sm-5 small'>
-                                                <span title='Αριθμός/Ημνία Εισερχομένου'>
+                                                <span title='Αριθμός/Ημερομηνία Εισερχομένου'>
                                                     @if ($protocol->in_num)
                                                         {{ $protocol->in_num }}/
                                                     @endif
@@ -305,7 +305,7 @@
                                         onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
                                         <div class='row'>
                                             <div class='col-md-5 col-sm-5 small'>
-                                                <span title='Ημνία Εξερχομένου'>
+                                                <span title='Ημερομηνία Εξερχομένου'>
                                                     {{ $protocol->out_date ? $protocol->out_date : '' }}
                                                 </span>
                                                 <hr>
@@ -443,79 +443,39 @@
                         @php($i++)
                         @endforeach
 
-                        @else{{-- SHORT-LONG LIST --}}
+			@else{{-- SHORT-LONG LIST --}}
 
                         {{-- SHORT LIST --}}
 
                         {{-- ΕΠΙΚΕΦΑΛΙΔΕΣ TABLE --}}
-
                         <div data-spy="affix" data-offset-top="240">
                             <div class='row  bg-primary'>&nbsp;</div>
                             <div class='row bg-primary'>
 
                                 <div class='col-md-1 col-sm-1'>
                                     <strong style="cursor:pointer"
-                                        onClick="setFieldSort('protocolnum')">{!! request()->get('field') == 'protocolnum'
-                                            ? (request()->get('sort') == 'desc'
-                                                ? '&#8657;&nbsp;&nbsp;'
-                                                : '&#8659;&nbsp;&nbsp;')
-                                            : '' !!}Αυξ.Αριθ</strong>
+                                        onClick="setFieldSort('protocolnum')">{!! request()->get('field') == 'protocolnum' ? (request()->get('sort') == 'desc' ? '&#8657;&nbsp;&nbsp;' : '&#8659;&nbsp;&nbsp;') : '' !!}Αύξων Αριθμός</strong>
                                 </div>
                                 <div class='col-md-1 col-sm-1'>
                                     <strong style="cursor:pointer"
-                                        onClick="setFieldSort('protocoldate')">{!! request()->get('field') == 'protocoldate'
-                                            ? (request()->get('sort') == 'desc'
-                                                ? '&#8657;&nbsp;&nbsp;'
-                                                : '&#8659;&nbsp;&nbsp;')
-                                            : '' !!}Ημνία</strong>
+                                        onClick="setFieldSort('protocoldate')">{!! request()->get('field') == 'protocoldate' ? (request()->get('sort') == 'desc' ? '&#8657;&nbsp;&nbsp;' : '&#8659;&nbsp;&nbsp;') : '' !!}Ημερομηνία</strong>
                                 </div>
-
-                                <div class='col-md-7 col-sm-7'>
-                                    <div class='row'>
-                                        <div class='col-md-3 col-sm-3'>
-                                            <strong style="cursor:pointer"
-                                                onClick="setFieldSort('in_arxi_ekdosis')">{!! request()->get('field') == 'in_arxi_ekdosis'
-                                                    ? (request()->get('sort') == 'desc'
-                                                        ? '&#8657;&nbsp;&nbsp;'
-                                                        : '&#8659;&nbsp;&nbsp;')
-                                                    : '' !!}Αρχή Έκδοσης</strong>
-                                        </div>
-                                        <div class='col-md-9 col-sm-9'>
-
-                                            <strong style="cursor:pointer"
-                                                onClick="setFieldSort('thema')">{!! request()->get('field') == 'thema'
-                                                    ? (request()->get('sort') == 'desc'
-                                                        ? '&#8657;&nbsp;&nbsp;'
-                                                        : '&#8659;&nbsp;&nbsp;')
-                                                    : '' !!}Θέμα</strong>
-
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class='col-md-3 col-sm-3'>
-                                <div class='col-md-4 col-sm-4'>
+                                <div class='col-md-2 col-sm-2'>
                                     <strong style="cursor:pointer"
-                                                onClick="setFieldSort('out_to')">{!! request()->get('field') == 'out_to'
-                                                    ? (request()->get('sort') == 'desc'
-                                                        ? '&#8657;&nbsp;&nbsp;'
-                                                        : '&#8659;&nbsp;&nbsp;')
-                                                    : '' !!}Απευθύνεται</strong>
+                                        onClick="setFieldSort('in_arxi_ekdosis')">{!! request()->get('field') == 'in_arxi_ekdosis' ? (request()->get('sort') == 'desc' ? '&#8657;&nbsp;&nbsp;' : '&#8659;&nbsp;&nbsp;') : '' !!}Αρχή Έκδοσης</strong>
                                 </div>
-                                <div class='col-md-4 col-sm-4'>
+                                <div class='col-md-5 col-sm-5'>
                                     <strong style="cursor:pointer"
-                                                onClick="setFieldSort('diekp_eos')">{!! request()->get('field') == 'diekp_eos'
-                                                    ? (request()->get('sort') == 'desc'
-                                                        ? '&#8657;&nbsp;&nbsp;'
-                                                        : '&#8659;&nbsp;&nbsp;')
-                                                    : '' !!}Διεκπ.έως</strong>
+                                        onClick="setFieldSort('thema')">{!! request()->get('field') == 'thema' ? (request()->get('sort') == 'desc' ? '&#8657;&nbsp;&nbsp;' : '&#8659;&nbsp;&nbsp;') : '' !!}Θέμα</strong>
                                 </div>
-
-                                <div class='col-md-4 col-sm-4'>
+                                <div class='col-md-2 col-sm-2'>
+                                    <strong style="cursor:pointer"
+                                        onClick="setFieldSort('out_to')">{!! request()->get('field') == 'out_to' ? (request()->get('sort') == 'desc' ? '&#8657;&nbsp;&nbsp;' : '&#8659;&nbsp;&nbsp;') : '' !!}Απευθύνεται</strong>
+                                </div>
+                                <div class='col-md-1 col-sm-1'>
                                     <strong>Συνημμένα</strong>
                                 </div>
                             </div>
-                        </div>
                             <div class='row  bg-primary'>&nbsp;</div>
                         </div>
 
@@ -525,76 +485,50 @@
                         @foreach ($protocols as $protocol)
                             @if ($i % 2)
                                 <div class='row line'>
-                                @else
-                                    <div class='row line line2'">
+                            @else
+                                <div class='row line line2'>
                             @endif
 
-                            <div class='col-md-1 col-sm-1 {{$protocol->deadLineClass}}'  @if($protocol->deadLineClass) title='Διεκπεραίωση έως {{$protocol->diekp_eos}}' @endif style="cursor:pointer"
-                                onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
-                                <a href="{{ URL::to('/') }}/home/{{ $protocol->id }}/1" class="" role="button"
-                                    title="Αντιγραφή ως Νέο"> <img src="{{ URL::to('/') }}/images/copy-stamp.png"
-                                        height="20" /></a>
-                                &nbsp;
-                                <span title='Αυξων Αριθμός'>
-                                    <strong>{{ $protocol->protocolnum }}</strong>
-                            </div>
-
-                            <div class='col-md-1 col-sm-1' style="cursor:pointer"
-                                onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
-                                </span>
-                                <span title='Ημνία'>
-                                    {{ $protocol->protocoldate }}
-                                </span>
-                            </div>
-
-                            <div class='col-md-7 col-sm-7'style="cursor:pointer"
-                                onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
-                                <div class='row'>
-                                    <div class='col-md-3 col-sm-3 small'>
-                                        <span title='Αρχή Έκδοσης'>
-                                            {{ $protocol->in_arxi_ekdosis }}
-                                        </span>
-                                    </div>
-                                    <div class='col-md-9 col-sm-9 small' style="cursor:pointer"
-                                        onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
-                                        <span title='Θέμα'><strong>
-                                                {{ $protocol->thema ? $protocol->thema : '' }}
-                                            </strong></span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class='col-md-3 col-sm-3' style="cursor:pointer">
-
-                                <div class='col-md-4 col-sm-4' style="cursor:pointer"
+                                <div class='col-md-1 col-sm-1 {{$protocol->deadLineClass}}' @if($protocol->deadLineClass) title='Διεκπεραίωση έως {{$protocol->diekp_eos}}' @endif style="cursor:pointer"
                                     onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
+                                    <a href="{{ URL::to('/') }}/home/{{ $protocol->id }}/1" class="" role="button" title="Αντιγραφή ως Νέο"> 
+                                        <img src="{{ URL::to('/') }}/images/copy-stamp.png" height="20" />
+                                    </a>
+                                    &nbsp;
+                                    <span title='Αύξων Αριθμός'>
+                                        <strong>{{ $protocol->protocolnum }}</strong>
+                                    </span>
+                                </div>
 
+                                <div class='col-md-1 col-sm-1' style="cursor:pointer"
+                                    onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
+                                    <span title='Ημερομηνία'>
+                                        {{ $protocol->protocoldate }}
+                                    </span>
+                                </div>
+
+                                <div class='col-md-2 col-sm-2 small' style="cursor:pointer"
+                                    onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
+                                    <span title='Αρχή Έκδοσης'>
+                                        {{ $protocol->in_arxi_ekdosis }}
+                                    </span>
+                                </div>
+
+                                <div class='col-md-5 col-sm-5 small' style="cursor:pointer"
+                                    onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
+                                    <span title='Θέμα'>
+                                        <strong>{{ $protocol->thema ? $protocol->thema : '' }}</strong>
+                                    </span>
+                                </div>
+
+                                <div class='col-md-2 col-sm-2' style="cursor:pointer"
+                                    onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
                                     <span title='Απευθύνεται'>
                                         {{ $protocol->out_to }}
                                     </span>
-
-                                </div>
-                               <div class='col-md-4 col-sm-4 {{$protocol->deadLineClass}}' 
-                                    @if($protocol->deadLineClass) title='Διεκπεραίωση έως {{$protocol->diekp_eos}}' @endif 
-                                    @if(!$protocol->deadLineClass && $protocol->diekp_date)
-                                        title='Διεκπεραιώθηκε τις {{$protocol->diekp_date}}'
-                                    @endif
-                                    style="cursor:pointer"
-                                    onclick="window.location.href='{{ URL::to('/') }}/home/{{ $protocol->id }}'">
-
-                                    <span>
-                                        {{ $protocol->diekp_eos }}
-                                    </span>
-                                    @if(!$protocol->deadLineClass && $protocol->diekp_date)
-                                        <span class="pull-right">
-                                            &check;
-                                        </span>
-                                    @endif
-                                    
-
                                 </div>
 
-                                <div class='col-md-4 col-sm-4 small' style='overflow:hidden'>
+                                <div class='col-md-1 col-sm-1 small' style='overflow:hidden'>
                                     <ul class='list-unstyled'>
                                         @foreach ($protocol->attachments as $attachment)
                                             <li>
@@ -622,10 +556,9 @@
                                     </ul>
                                 </div>
                             </div>
-                    </div>
 
-                    @php($i++)
-                    @endforeach
+                            @php($i++)
+                        @endforeach
                     @endif
 
                     {{-- ΕΠΙΣΤΡΟΦΗ ΚΟΡΥΦΗ --}}

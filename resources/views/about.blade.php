@@ -57,7 +57,7 @@
                                     <div class="col-md-12 col-sm-12">
                                         <h4 class="text-center bg-warning">Εύσημα...</h4>
                                         <p>
-                                            Το Ηλ. Πρωτόκολλο είναι διαδικτυακή εφαρμογή. Είναι γραμμένη σε γλώσσα PHP και
+                                            Το Ηλεκτρονικό Πρωτόκολλο είναι διαδικτυακή εφαρμογή. Είναι γραμμένη σε γλώσσα PHP και
                                             χρησιμοποιεί
                                             τα μοντέρνα framework <a href="https://laravel.com/"
                                                 target="_blank"><strong>Laravel</strong></a>,

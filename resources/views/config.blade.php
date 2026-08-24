@@ -110,11 +110,11 @@
                                                 <select id='wideListProtocol' name='wideListProtocol' class="form-control"
                                                     title=''>
                                                     @if ($wideListProtocol)
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -128,15 +128,15 @@
                                                 <select id='showUserInfo' name='showUserInfo' class="form-control"
                                                     title=''>
                                                     @if (!($settings['showUserInfo'] ?? App\Config::getConfigValueOf('showUserInfo')))
-                                                        <option value="0" selected>ΟΧΙ</option>
+                                                        <option value="0" selected>Όχι</option>
                                                         <option value="1">username</option>
                                                         <option value="2">Όνομα</option>
                                                     @elseif(($settings['showUserInfo'] ?? App\Config::getConfigValueOf('showUserInfo')) == 1)
-                                                        <option value="0">ΟΧΙ</option>
+                                                        <option value="0">Όχι</option>
                                                         <option value="1" selected>username</option>
                                                         <option value="2">Όνομα</option>
                                                     @else
-                                                        <option value="0">ΟΧΙ</option>
+                                                        <option value="0">Όχι</option>
                                                         <option value="1">username</option>
                                                         <option value="2" selected>Όνομα</option>
                                                     @endif
@@ -152,11 +152,11 @@
                                                 <select id='allowListValuesMatchingInput'
                                                     name='allowListValuesMatchingInput' class="form-control" title=''>
                                                     @if ($settings['allowListValuesMatchingInput'] ?? App\Config::getConfigValueOf('allowListValuesMatchingInput'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -170,11 +170,11 @@
                                                 <select id='limitProtocolAccessList' name='limitProtocolAccessList'
                                                     class="form-control" title=''>
                                                     @if ($settings['limitProtocolAccessList'] ?? App\Config::getConfigValueOf('limitProtocolAccessList'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -277,12 +277,12 @@
 
                                     <div class="panel panel-default col-md-12 col-sm-12  ">
                                         <div class="row bg-info">
-                                            <div class="form-control-static h4 text-center">Εξαγωγή σε Excell</div>
+                                            <div class="form-control-static h4 text-center">Εξαγωγή σε Υπολ. Φύλλο</div>
                                         </div>
                                         <div class="row">
                                             <div
                                                 class="form-control-static col-md-8 col-sm-8  col-md-offset-1 col-sm-offset-1  ">
-                                                Μέγιστος αριθμός γραμμών που εξάγονται σε Excell.
+                                                Μέγιστος αριθμός γραμμών που εξάγονται σε Υπολ. Φύλλο.
                                             </div>
                                             <div class="col-md-2 col-sm-2  " id="maxRowsInXlsExportdiv">
                                                 <input id="maxRowsInXlsExport" type="text" class="form-control text-center"
@@ -306,11 +306,11 @@
                                                 <select id='protocolValidate' name='protocolValidate' class="form-control"
                                                     title=''>
                                                     @if ($settings['protocolValidate'] ?? App\Config::getConfigValueOf('protocolValidate'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -324,11 +324,11 @@
                                                 <select id='safeNewProtocolNum' name='safeNewProtocolNum'
                                                     class="form-control" title=''>
                                                     @if ($settings['safeNewProtocolNum'] ?? App\Config::getConfigValueOf('safeNewProtocolNum'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -342,11 +342,11 @@
                                                 <select id='allowUserChangeKeepSelect' name='allowUserChangeKeepSelect'
                                                     class="form-control" title=''>
                                                     @if ($settings['allowUserChangeKeepSelect'] ?? App\Config::getConfigValueOf('allowUserChangeKeepSelect'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -360,17 +360,17 @@
                                                 <select id='allowWriterUpdateProtocol' name='allowWriterUpdateProtocol'
                                                     class="form-control" title=''>
                                                     @if (!($settings['allowWriterUpdateProtocol'] ?? App\Config::getConfigValueOf('allowWriterUpdateProtocol')))
-                                                        <option value="0" selected>ΚΑΝΕΙΣ</option>
-                                                        <option value="1">ΕΝΑΣ</option>
-                                                        <option value="2">ΟΛΟΙ</option>
+                                                        <option value="0" selected>Κανείς</option>
+                                                        <option value="1">Ένας</option>
+                                                        <option value="2">Όλοι</option>
                                                     @elseif (($settings['allowWriterUpdateProtocol'] ?? App\Config::getConfigValueOf('allowWriterUpdateProtocol')) == 1)
-                                                        <option value="0">ΚΑΝΕΙΣ</option>
-                                                        <option value="1" selected>ΕΝΑΣ</option>
-                                                        <option value="2">ΟΛΟΙ</option>
+                                                        <option value="0">Κανείς</option>
+                                                        <option value="1" selected>Ένας</option>
+                                                        <option value="2">Όλοι</option>
                                                     @else
-                                                        <option value="0">ΚΑΝΕΙΣ</option>
-                                                        <option value="1">ΕΝΑΣ</option>
-                                                        <option value="2" selected>ΟΛΟΙ</option>
+                                                        <option value="0">Κανείς</option>
+                                                        <option value="1">Ένας</option>
+                                                        <option value="2" selected>Όλοι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -399,11 +399,11 @@
                                                 <select id='allowEmptyProtocol' name='allowEmptyProtocol'
                                                     class="form-control" title=''>
                                                     @if ($settings['allowEmptyProtocol'] ?? App\Config::getConfigValueOf('allowEmptyProtocol'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -417,11 +417,11 @@
                                                 <select id='saveCycleSxetiko' name='saveCycleSxetiko'
                                                     class="form-control" title=''>
                                                     @if ($settings['saveCycleSxetiko'] ?? App\Config::getConfigValueOf('saveCycleSxetiko'))
-                                                        <option value="">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -441,11 +441,11 @@
                                                 <select id='updatesAutoCheck' name='updatesAutoCheck'
                                                     class="form-control" title=''>
                                                     @if ($settings['updatesAutoCheck'] ?? App\Config::getConfigValueOf('updatesAutoCheck'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -477,11 +477,11 @@
                                             <div class="col-md-2 col-sm-2  " id="putStampdiv">
                                                 <select id='putStamp' name='putStamp' class="form-control" title=''>
                                                     @if ($settings['putStamp'] ?? App\Config::getConfigValueOf('putStamp'))
-                                                        <option value="0">ΟΧΙ</option>
-                                                        <option value="1" selected>ΝΑΙ</option>
+                                                        <option value="0">Όχι</option>
+                                                        <option value="1" selected>Ναι</option>
                                                     @else
-                                                        <option value="0" selected>ΟΧΙ</option>
-                                                        <option value="1">ΝΑΙ</option>
+                                                        <option value="0" selected>Όχι</option>
+                                                        <option value="1">Ναι</option>
                                                     @endif
                                                 </select>
                                             </div>
@@ -542,17 +542,17 @@
                                                 <div
                                                     class="form-control-static col-md-8 col-sm-8  col-md-offset-1 col-sm-offset-1">
                                                     Ταξινόμηση email
-                                                    <strong>{{ $settings['emailFetchOrderDesc'] ?? App\Config::getConfigValueOf('emailFetchOrderDesc')? 'ΦΘΙΝΟΥΣΑ': 'ΑΥΞΟΥΣΑ' }}</strong>
+                                                    <strong>{{ $settings['emailFetchOrderDesc'] ?? App\Config::getConfigValueOf('emailFetchOrderDesc')? 'Φθίνουσα': 'Αύξουσα' }}</strong>
                                                 </div>
                                                 <div class="col-md-3 col-sm-3  " id="emailFetchOrderDescdiv">
                                                     <select id='emailFetchOrderDesc' name='emailFetchOrderDesc'
                                                         class="form-control" title=''>
                                                         @if ($settings['emailFetchOrderDesc'] ?? App\Config::getConfigValueOf('emailFetchOrderDesc'))
-                                                            <option value="0">ΑΥΞΟΥΣΑ</option>
-                                                            <option value="1" selected>ΦΘΙΝΟΥΣΑ</option>
+                                                            <option value="0">Αύξουσα</option>
+                                                            <option value="1" selected>Φθίνουσα</option>
                                                         @else
-                                                            <option value="0" selected>ΑΥΞΟΥΣΑ</option>
-                                                            <option value="1">ΦΘΙΝΟΥΣΑ</option>
+                                                            <option value="0" selected>Αύξουσα</option>
+                                                            <option value="1">Φθίνουσα</option>
                                                         @endif
                                                     </select>
                                                 </div>
@@ -568,11 +568,11 @@
                                                         name='alwaysShowFakelosInViewEmails' class="form-control"
                                                         title=''>
                                                         @if ($settings['alwaysShowFakelosInViewEmails'] ?? App\Config::getConfigValueOf('alwaysShowFakelosInViewEmails'))
-                                                            <option value="0">ΟΧΙ</option>
-                                                            <option value="1" selected>ΝΑΙ</option>
+                                                            <option value="0">Όχι</option>
+                                                            <option value="1" selected>Ναι</option>
                                                         @else
-                                                            <option value="0" selected>ΟΧΙ</option>
-                                                            <option value="1">ΝΑΙ</option>
+                                                            <option value="0" selected>Όχι</option>
+                                                            <option value="1">Ναι</option>
                                                         @endif
                                                     </select>
                                                 </div>
@@ -587,11 +587,11 @@
                                                     <select id='alwaysSendReceitForEmails' name='alwaysSendReceitForEmails'
                                                         class="form-control" title=''>
                                                         @if ($settings['alwaysSendReceitForEmails'] ?? App\Config::getConfigValueOf('alwaysSendReceitForEmails'))
-                                                            <option value="0">ΟΧΙ</option>
-                                                            <option value="1" selected>ΝΑΙ</option>
+                                                            <option value="0">Όχι</option>
+                                                            <option value="1" selected>Ναι</option>
                                                         @else
-                                                            <option value="0" selected>ΟΧΙ</option>
-                                                            <option value="1">ΝΑΙ</option>
+                                                            <option value="0" selected>Όχι</option>
+                                                            <option value="1">Ναι</option>
                                                         @endif
                                                     </select>
                                                 </div>
@@ -648,11 +648,11 @@
                                                         name='sendEmailOnDiekperaiosiChange' class="form-control"
                                                         title=''>
                                                         @if ($settings['sendEmailOnDiekperaiosiChange'] ?? App\Config::getConfigValueOf('sendEmailOnDiekperaiosiChange'))
-                                                            <option value="0">ΟΧΙ</option>
-                                                            <option value="1" selected>ΝΑΙ</option>
+                                                            <option value="0">Όχι</option>
+                                                            <option value="1" selected>Ναι</option>
                                                         @else
-                                                            <option value="0" selected>ΟΧΙ</option>
-                                                            <option value="1">ΝΑΙ</option>
+                                                            <option value="0" selected>Όχι</option>
+                                                            <option value="1">Ναι</option>
                                                         @endif
                                                     </select>
                                                 </div>
