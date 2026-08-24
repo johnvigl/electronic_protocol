@@ -2,13 +2,13 @@
 return [
     'default' => 'gmail', // Η εφαρμογή σου φαίνεται να προτιμά αυτό το όνομα
     'accounts' => [
-        'gmail' => [ // Παρόλο που έχεις saekreth.gr, ο κώδικας ψάχνει αυτό το όνομα
+        'gmail' => [
             'host'  => 'imap.gmail.com',
             'port'  => 993,
             'protocol'  => 'imap',
             'encryption'    => 'ssl',
             'validate_cert' => false,
-            'username' => env('IMAP_USERNAME', 'protocol@saekreth.gr'),
+            'username' => env('IMAP_USERNAME'),
             'password' => env('IMAP_PASSWORD'),
             'authentication' => 'plain',
         ],
@@ -18,7 +18,7 @@ return [
             'protocol'  => 'imap',
             'encryption'    => 'ssl',
             'validate_cert' => false,
-            'username' => env('IMAP_USERNAME', 'protocol@saekreth.gr'),
+            'username' => env('IMAP_USERNAME'),
             'password' => env('IMAP_PASSWORD'),
         ],
     ],

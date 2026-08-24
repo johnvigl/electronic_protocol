@@ -53,7 +53,7 @@ Route::post('/generate-protocol', function (\Illuminate\Http\Request $request) {
             'out_date'         => $dbDateInt,
 
             'thema'            => $readable_cert,
-            'in_topos_ekdosis' => $request->input('in_topos_ekdosis', 'Students form - www.saekreth.gr'),
+            'in_topos_ekdosis' => $request->input('in_topos_ekdosis', env('SCHOOL_URL', 'https://www.example.gr')),
             'in_arxi_ekdosis'  => $fullName,
 	    // ΤΩΡΑ: Διαβάζουμε αυτά που στέλενει το WordPress
             // Αν για κάποιο λόγο λείπουν, βάζουμε ένα fallback κείμενο
