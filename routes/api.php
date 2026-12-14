@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PraktikiProtocolController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -74,3 +75,13 @@ Route::post('/generate-protocol', function (\Illuminate\Http\Request $request) {
             'message' => $e->getMessage(),
         ], 500);
     }});
+
+// --- API για το praktiki (Πρακτική Άσκηση) ---
+// Το κλειδί στέλνεται με header X-API-Key και ορίζεται στο .env
+// ως PRAKTIKI_API_KEY.
+Route::middleware('praktiki.key')->group(function () {
+    Route::post('/protokollo', [PraktikiProtocolController::class, 'store']);
+
+    Route::get('/entries/{etos}/{arithmos}', [PraktikiProtocolController::class, 'show'])
+        ->where(['etos' => '[0-9]{4}', 'arithmos' => '[0-9]+']);
+});

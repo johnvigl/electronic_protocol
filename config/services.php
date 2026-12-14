@@ -30,4 +30,22 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | praktiki (Πρακτική Άσκηση)
+    |--------------------------------------------------------------------------
+    |
+    | Το praktiki καλεί POST /api/protokollo και
+    | GET /api/entries/{etos}/{arithmos} με header X-API-Key.
+    |
+    */
+
+    'praktiki' => [
+        'key' => env('PRAKTIKI_API_KEY'),
+        'user_id' => env('PRAKTIKI_USER_ID', 6),
+        'fakelos' => env('PRAKTIKI_FAKELOS', 'Φ.1.1.1'),
+        'fakelos_apallagi' => env('PRAKTIKI_FAKELOS_APALLAGI', 'Φ.1.1.3'),
+        'topos_ekdosis' => env('PRAKTIKI_TOPOS_EKDOSIS', env('SCHOOL_URL', '')),
+    ],
+
 ];

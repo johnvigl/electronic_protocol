@@ -68,5 +68,6 @@ class Kernel extends HttpKernel
         'email' => \App\Http\Middleware\ProtocolEmail::class,
         'limitList' => \App\Http\Middleware\LimitProtocolAccessList::class,
         'redirectAfterLogin' => \App\Http\Middleware\RedirectAfterLogin::class,
+        'praktiki.key' => \App\Http\Middleware\VerifyPraktikiApiKey::class,
     ];
 }
